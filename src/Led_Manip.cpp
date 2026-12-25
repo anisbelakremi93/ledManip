@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Anis Belakermi
 //
 // Created by anisb on 24.12.2026.
 // file: Led_Manip.cpp
@@ -157,6 +159,11 @@ namespace app
         CONTROLS
             Button          Select next scenario
             Ctrl+C          Stop application
+
+        LICENSE
+            Copyright (C) 2026 Anis Belakermi
+            GNU GPL version 3 only (GPL-3.0-only). No warranty.
+            Uses the bcm2835 library by Mike McCauley.
 
         )";
 
