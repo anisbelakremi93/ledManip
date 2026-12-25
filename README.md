@@ -11,36 +11,6 @@ Embedded Linux Application for learning purposes
 
 Controls LED lighting scenarios via button push, uses the bcm2835 library for GPIO control (available under meta-raspberrypi layer)
 
-## Add recipe to Yocto
-
-# SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 Anis Belakermi
-
-SUMMARY = "Raspberry Pi LED scenario controller"
-
-DESCRIPTION = "C++20 application for controlling multiple LEDs \
-using a push button and the BCM2835 GPIO library."
-
-HOMEPAGE = "https://github.com/YOUR_USERNAME/ledManip"
-
-SECTION = "applications"
-
-LICENSE = "GPL-3.0-only"
-
-LIC_FILES_CHKSUM = "file://LICENSE;md5=d32239bcb673463ab874e80d47fae504"
-
-SRC_URI = "git://github.com/YOUR_USERNAME/ledManip.git;protocol=https;branch=main"
-
-SRCREV = "68fb0aced1efc5790e46432ae229e489d0eba27d"
-
-S = "${WORKDIR}/git"
-
-inherit cmake
-
-DEPENDS = "bcm2835"
-
-FILES:${PN} += "${datadir}/licenses/ledmanip/LICENSE"
-
 ## Dependencies
 
 - C++20 compiler
