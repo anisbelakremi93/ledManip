@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Anis Belakermi
 //
 // Created by anisb on 24.12.2026.
 // file: Led_Manip.hpp

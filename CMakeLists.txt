@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Anis Belakermi
 # CMakeList.txt : CMake project for LedManip,
 
 cmake_minimum_required (VERSION 3.18)
@@ -59,4 +61,7 @@ install(
     TARGETS ledmanip
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-# TODO: Add tests and install targets if needed.
+install(
+    FILES LICENSE
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME}
+)
