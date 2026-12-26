@@ -16,52 +16,64 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_path(
-    BCM2835_INCLUDE_DIR
-    NAMES bcm2835.h
-    REQUIRED
-)
+option(BUILD_APP "Build ledManip application" ON)
+option(BUILD_TESTING "Build unit tests" OFF)
 
-find_library(
-    BCM2835_LIBRARY
-    NAMES bcm2835
-    REQUIRED
-)
+include(CTest)
 
-# Add source to this project's executable.
-add_executable( ledmanip
-        src/main.cpp
-        src/Led_Manip.cpp
-        src/Gpio_Manager.cpp
-        src/Gpio_Led.cpp
-        src/Gpio_Button.cpp
-        src/Scenario_Led.cpp
-        )
+if(BUILD_APP)
+    find_path(
+        BCM2835_INCLUDE_DIR
+        NAMES bcm2835.h
+        REQUIRED
+    )
 
-target_include_directories( ledmanip
+    find_library(
+        BCM2835_LIBRARY
+        NAMES bcm2835
+        REQUIRED
+    )
+
+    # Add source to this project's executable.
+    add_executable( ledmanip
+            src/main.cpp
+            src/Led_Manip.cpp
+            src/Gpio_Manager.cpp
+            src/Gpio_Led.cpp
+            src/Gpio_Button.cpp
+            src/Scenario_Led.cpp
+    )
+
+    target_include_directories( ledmanip
+            PRIVATE
+                ${CMAKE_CURRENT_SOURCE_DIR}/include
+                ${BCM2835_INCLUDE_DIR}
+    )
+
+    target_link_libraries( ledmanip
+            PRIVATE
+                ${BCM2835_LIBRARY}
+    )
+
+    target_compile_options( ledmanip
         PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/include
-            ${BCM2835_INCLUDE_DIR}
-)
+            -Wall
+            -Wextra
+            -Wpedantic
+            -Werror=unused-result
+    )
 
-target_link_libraries( ledmanip
-        PRIVATE
-            ${BCM2835_LIBRARY}
-)
+    install(
+        TARGETS ledmanip
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
+    install(
+        FILES LICENSE
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME}
+    )
 
-target_compile_options( ledmanip
-    PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
-        -Werror=unused-result
-)
+endif()
 
-install(
-    TARGETS ledmanip
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-install(
-    FILES LICENSE
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/${PROJECT_NAME}
-)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
