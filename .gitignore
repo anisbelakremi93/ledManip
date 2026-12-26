@@ -5,3 +5,5 @@ cmake-build-*/
 build/
 build-*/
 out/
+tests/.idea/
+tests/cmake-build-*/
