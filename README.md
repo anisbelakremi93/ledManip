@@ -43,6 +43,9 @@ DEPENDS = "bcm2835"
 
 FILES:${PN} += "${datadir}/licenses/ledmanip/LICENSE"
 
+Do not forget to add the recipe in your local.conf file:
+IMAGE_INSTALL:append = " ledmanip"
+
 ## Dependencies
 
 - C++20 compiler
